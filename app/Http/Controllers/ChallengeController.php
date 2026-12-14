@@ -46,9 +46,14 @@ class ChallengeController extends Controller
     /**
      * Show one challenge.
      */
-    public function show(Challenge $challenge): View
+    public function show(Request $request, Challenge $challenge): View
     {
-        return view('challenges.show', compact('challenge'));
+        $submission = $request->user()
+            ->submissions()
+            ->where('challenge_id', $challenge->id)
+            ->first();
+
+        return view('challenges.show', compact('challenge', 'submission'));
     }
 
     /**

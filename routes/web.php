@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,6 +29,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('challenges', ChallengeController::class)
     ->only(['index', 'show']);
+
+    Route::post('/challenges/{challenge}/submit', [SubmissionController::class, 'store'])
+    ->name('submissions.store');
 });
 
 require __DIR__.'/auth.php';

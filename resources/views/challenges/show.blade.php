@@ -21,6 +21,8 @@
                 <p class="dq-pre">{{ $challenge->description }}</p>
 
                 @if (auth()->user()->isAdmin())
+
+                    {{-- ===== ADMIN VIEW ===== --}}
                     <hr>
                     <p class="mb-1 text-secondary small">Correct answer (admin only)</p>
                     <p><code>{{ $challenge->correct_answer }}</code></p>
@@ -35,9 +37,50 @@
                             <button type="submit" class="btn btn-outline-danger">Delete</button>
                         </form>
                     </div>
+
                 @else
+
+                    {{-- ===== STUDENT VIEW ===== --}}
                     <hr>
-                    <p class="text-secondary mb-0">The answer form will appear here in Phase 6.</p>
+
+                    @if ($submission)
+
+                        {{-- The student already answered: show their result --}}
+                        <h2 class="h5">Your submission</h2>
+                        <p class="mb-1 text-secondary small">Your answer</p>
+                        <p><code>{{ $submission->answer }}</code></p>
+
+                        @if ($submission->is_correct)
+                            <div class="alert alert-success mb-0">Correct! You solved this challenge.</div>
+                        @else
+                            <div class="alert alert-danger mb-0">Incorrect. This challenge is closed for you.</div>
+                        @endif
+
+                    @else
+
+                        {{-- Not answered yet: show the form --}}
+                        <h2 class="h5">Your answer</h2>
+                        <p class="text-secondary small">You only get one attempt, so double-check before submitting.</p>
+
+                        <form action="{{ route('submissions.store', $challenge) }}" method="POST">
+                            @csrf
+
+                            <div class="mb-3">
+                                <input type="text" name="answer"
+                                       class="form-control @error('answer') is-invalid @enderror"
+                                       value="{{ old('answer') }}"
+                                       placeholder="Type your answer"
+                                       autocomplete="off">
+                                @error('answer')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Submit answer</button>
+                        </form>
+
+                    @endif
+
                 @endif
 
             </div>
