@@ -129,3 +129,40 @@ body {
 
 /* Narrow column for forms */
 .dq-narrow { max-width: 760px; }
+
+/* ===== Dashboard stat cards ===== */
+.dq-stat-label {
+    color: var(--dq-muted);
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.dq-stat-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.dq-stat-accent {
+    background: linear-gradient(90deg, var(--dq-primary), var(--dq-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.progress {
+    --bs-progress-bg: var(--dq-bg);
+    height: .6rem;
+    border-radius: 1rem;
+}
+.progress-bar {
+    background: linear-gradient(90deg, var(--dq-primary), var(--dq-secondary));
+}
+
+.list-group {
+    --bs-list-group-bg: transparent;
+    --bs-list-group-border-color: var(--dq-border);
+    --bs-list-group-color: var(--dq-text);
+}
