@@ -17,4 +17,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// TEMPORARY: used only to test AdminMiddleware (we will delete this later)
+Route::get('/admin-test', function () {
+    return 'Welcome, admin! You passed the guard.';
+})->middleware(['auth', 'admin']);
+
 require __DIR__.'/auth.php';
