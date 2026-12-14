@@ -30,4 +30,14 @@ class Challenge extends Model
     {
         return $this->hasMany(Submission::class);
     }
+
+    public function difficultyBadge(): string
+    {
+        return match ($this->difficulty) {
+            'easy' => 'success',
+            'medium' => 'warning',
+            'hard' => 'danger',
+            default => 'secondary',
+        };
+    }
 }

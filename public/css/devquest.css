@@ -1,0 +1,131 @@
+/* ===== DevQuest Lite: dark theme ===== */
+:root {
+    --dq-bg: #111827;
+    --dq-surface: #1f2937;
+    --dq-sidebar: #0b1220;
+    --dq-border: #374151;
+    --dq-primary: #6366F1;
+    --dq-secondary: #8B5CF6;
+    --dq-text: #e5e7eb;
+    --dq-muted: #9ca3af;
+}
+
+/* Tell Bootstrap's dark mode to use our colors */
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--dq-bg);
+    --bs-body-color: var(--dq-text);
+    --bs-border-color: var(--dq-border);
+    --bs-secondary-color: var(--dq-muted);
+    --bs-link-color-rgb: 165, 180, 252;
+    --bs-link-hover-color-rgb: 199, 210, 254;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--dq-bg);
+    color: var(--dq-text);
+}
+
+/* ===== Page structure ===== */
+.dq-shell { display: flex; min-height: 100vh; }
+.dq-main { flex: 1 1 auto; min-width: 0; }
+
+.dq-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .75rem 1rem;
+    background: var(--dq-sidebar);
+    border-bottom: 1px solid var(--dq-border);
+}
+
+/* ===== Sidebar ===== */
+.dq-sidebar {
+    --bs-offcanvas-bg: var(--dq-sidebar);
+    --bs-offcanvas-color: var(--dq-text);
+}
+
+@media (min-width: 992px) {
+    .dq-sidebar-col {
+        flex: 0 0 250px;
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        background: var(--dq-sidebar);
+        border-right: 1px solid var(--dq-border);
+    }
+    .dq-sidebar {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .dq-sidebar .offcanvas-body { flex-grow: 1; }
+}
+
+.dq-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--dq-primary), var(--dq-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dq-link {
+    display: block;
+    padding: .6rem .9rem;
+    border-radius: .6rem;
+    color: var(--dq-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background .15s, color .15s;
+}
+.dq-link:hover { background: rgba(99, 102, 241, .15); color: #fff; }
+.dq-link.active {
+    background: linear-gradient(90deg, var(--dq-primary), var(--dq-secondary));
+    color: #fff;
+}
+
+/* ===== Cards, buttons, forms ===== */
+.card {
+    --bs-card-bg: var(--dq-surface);
+    --bs-card-border-color: var(--dq-border);
+    --bs-card-border-radius: 1rem;
+    --bs-card-inner-border-radius: 1rem;
+}
+
+.btn { border-radius: .6rem; font-weight: 500; }
+
+.btn-primary {
+    --bs-btn-bg: var(--dq-primary);
+    --bs-btn-border-color: var(--dq-primary);
+    --bs-btn-hover-bg: #4f46e5;
+    --bs-btn-hover-border-color: #4f46e5;
+    --bs-btn-active-bg: #4338ca;
+    --bs-btn-active-border-color: #4338ca;
+    --bs-btn-disabled-bg: var(--dq-primary);
+    --bs-btn-disabled-border-color: var(--dq-primary);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--dq-bg);
+    border-color: var(--dq-border);
+    border-radius: .6rem;
+}
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--dq-bg);
+    border-color: var(--dq-primary);
+    box-shadow: 0 0 0 .2rem rgba(99, 102, 241, .25);
+}
+
+.table { --bs-table-bg: transparent; }
+
+/* Keep line breaks that the admin typed in the description */
+.dq-pre { white-space: pre-wrap; }
+
+/* Narrow column for forms */
+.dq-narrow { max-width: 760px; }

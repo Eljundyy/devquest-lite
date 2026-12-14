@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,9 +18,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// TEMPORARY: used only to test AdminMiddleware (we will delete this later)
-Route::get('/admin-test', function () {
-    return 'Welcome, admin! You passed the guard.';
-})->middleware(['auth', 'admin']);
+Route::middleware('auth')->group(function () {
+    
+    Route::middleware('admin')->group(function () {
+        Route::resource('challenges', ChallengeController::class)
+        ->except(['index', 'show']);
+    });
+
+    Route::resource('challenges', ChallengeController::class)
+    ->only(['index', 'show']);
+});
 
 require __DIR__.'/auth.php';
