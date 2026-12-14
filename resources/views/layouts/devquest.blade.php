@@ -37,6 +37,17 @@
                            href="{{ route('challenges.create') }}">+ New challenge</a>
                     @endif
 
+                    <a class="dq-link {{ request()->routeIs('leaderboard.index') ? 'active' : '' }}"
+                       href="{{ route('leaderboard.index') }}">Leaderboard</a>
+
+                    @if (auth()->user()->isAdmin())
+                        <a class="dq-link {{ request()->routeIs('admin.submissions.index') ? 'active' : '' }}"
+                           href="{{ route('admin.submissions.index') }}">All submissions</a>
+                    @else
+                        <a class="dq-link {{ request()->routeIs('submissions.index') ? 'active' : '' }}"
+                           href="{{ route('submissions.index') }}">My submissions</a>
+                    @endif
+
                     <a class="dq-link {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
                        href="{{ route('profile.edit') }}">Profile</a>
                 </nav>
@@ -83,7 +94,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
-            
+
             @yield('content')
 
         </main>

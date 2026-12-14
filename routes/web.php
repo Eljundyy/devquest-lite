@@ -4,6 +4,7 @@ use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LeaderboardController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -33,6 +34,20 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/challenges/{challenge}/submit', [SubmissionController::class, 'store'])
     ->name('submissions.store');
+
+    Route::get('/leaderboard', [LeaderboardController::class, 'index'])
+    ->name('leaderboard.index');
+
+    Route::get('/submissions', [SubmissionController::class, 'index'])
+    ->name('submissions.index');
+
+    Route::middleware('admin')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/submissions', [SubmissionController::class, 'adminIndex'])
+        ->name('submissions.index');
+    });
 });
 
 require __DIR__.'/auth.php';

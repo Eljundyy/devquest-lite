@@ -55,6 +55,7 @@
             <div class="d-flex flex-wrap gap-2">
                 <a href="{{ route('challenges.index') }}" class="btn btn-primary">Manage challenges</a>
                 <a href="{{ route('challenges.create') }}" class="btn btn-outline-secondary">+ New challenge</a>
+                <a href="{{ route('admin.submissions.index') }}" class="btn btn-outline-secondary">View all submissions</a>
             </div>
         </div>
     </div>
