@@ -51,7 +51,9 @@
                         <p><code>{{ $submission->answer }}</code></p>
 
                         @if ($submission->is_correct)
-                            <div class="alert alert-success mb-0">Correct! You solved this challenge.</div>
+                            <div class="alert alert-success mb-0">
+                                Correct! You solved this challenge and earned {{ $challenge->points }} points.
+                            </div>
                         @else
                             <div class="alert alert-danger mb-0">Incorrect. This challenge is closed for you.</div>
                         @endif

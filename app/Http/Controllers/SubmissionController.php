@@ -6,6 +6,7 @@ use App\Models\Challenge;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB as FacadesDB;
 
 class SubmissionController extends Controller
 {
@@ -38,11 +39,18 @@ class SubmissionController extends Controller
 
         //save submission
         try {
-            $user->submissions()->create([
+            FacadesDB::transaction(function () use ($user, $challenge, $validated, $isCorrect) {
+                $user->submissions()->create([
                 'challenge_id' => $challenge->id,
                 'answer' => $validated['answer'],
                 'is_correct' => $isCorrect,
             ]);
+
+            if ($isCorrect) {
+                $user->increment('points', $challenge->points);
+            }
+            });
+
         } catch (UniqueConstraintViolationException $e) {
             return redirect()
             ->route('challenges.show', $challenge)
@@ -53,7 +61,7 @@ class SubmissionController extends Controller
         if ($isCorrect) {
             return redirect()
             ->route('challenges.show', $challenge)
-            ->with('success', 'Well done! Your answer is correct.');
+            ->with('success', "Well done! You earned {$challenge->points} points.");
         } else {
             return redirect()
             ->route('challenges.show', $challenge)
