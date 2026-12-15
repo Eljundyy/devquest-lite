@@ -181,3 +181,24 @@ body {
 
 /* Highlights the logged-in student's own row */
 .dq-me { --bs-table-bg: rgba(99, 102, 241, .18); }
+
+/* ===== Login / register pages ===== */
+.dq-auth {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background:
+        radial-gradient(circle at top, rgba(99, 102, 241, .20), transparent 55%),
+        var(--dq-bg);
+}
+.dq-auth-card {
+    width: 100%;
+    max-width: 480px;
+}
+
+.form-check-input:checked {
+    background-color: var(--dq-primary);
+    border-color: var(--dq-primary);
+}
